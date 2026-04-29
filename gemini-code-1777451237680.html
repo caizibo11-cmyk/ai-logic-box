@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 逻辑组装器 - 极速提示词工具</title>
+    <style>
+        :root { --primary: #007AFF; --bg: #f5f5f7; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { margin-top: 0; color: #333; text-align: center; }
+        select, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+        button:active { transform: scale(0.98); }
+        #tip { color: #34C759; text-align: center; margin-top: 10px; display: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🚀 AI 逻辑组装器</h2>
+        <p style="color:#666; text-align:center; font-size:14px;">将你的麻烦，转化为精准的 Prompt</p>
+        
+        <select id="mode">
+            <option value="math">📐 数学避坑逻辑 (维度/关联)</option>
+            <option value="game">🎮 游戏最优数值 (资源分配)</option>
+            <option value="write">✍️ 自媒体爆款文案</option>
+        </select>
+
+        <textarea id="val" rows="4" placeholder="输入具体考点、游戏资源量或话题名称..."></textarea>
+        
+        <button onclick="generate()">生成并复制提示词</button>
+        <p id="tip">✅ 已成功复制！请前往 AI 粘贴</p>
+    </div>
+
+    <script>
+        function generate() {
+            const mode = document.getElementById('mode').value;
+            const val = document.getElementById('val').value;
+            if(!val) return alert("请输入内容");
+
+            let p = "";
+            if(mode==='math') p = `作为数学专家，分析考点【${val}】。请运用维度对齐原则，指出潜在逻辑陷阱，并给出标准关联逻辑步骤。`;
+            else if(mode==='game') p = `作为数值策划，请针对【${val}】计算最优资源投入期望，给出3个阶段性建议。`;
+            else p = `请为【${val}】写一段爆款小红书文案，要求第一行有强钩子，包含情绪价值。`;
+
+            // 复制逻辑
+            const el = document.createElement('textarea');
+            el.value = p;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const tip = document.getElementById('tip');
+            tip.style.display = 'block';
+            setTimeout(() => tip.style.display = 'none', 2000);
+        }
+    </script>
+</body>
+</html>
